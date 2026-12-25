@@ -37,7 +37,7 @@ body {
     width: 100%;
     height: 100vh;
     height: 100svh;
-    min-height: 560px;
+    min-height: 0;
     overflow: hidden;
     isolation: isolate;
     background:
@@ -47,7 +47,7 @@ body {
 
 .aurora {
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     width: 65vw;
     height: 38vw;
     min-width: 420px;
@@ -128,6 +128,7 @@ body {
 
 .moon {
     position: absolute;
+    z-index: 1;
     top: 40%;
     left: 50%;
     width: clamp(100px, 15vw, 170px);
@@ -321,11 +322,7 @@ body {
     }
 }
 
-@media (max-width: 600px) {
-    .scene {
-        min-height: 520px;
-    }
-
+@media (max-width: 600px) and (orientation: portrait) {
     .greeting {
         top: 6%;
         width: 92%;
@@ -333,16 +330,18 @@ body {
 
     .eyebrow {
         margin-bottom: 10px;
+        font-size: clamp(16px, 4vw, 19px);
         letter-spacing: .2em;
     }
 
     .greeting h1 {
         font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.4;
     }
 
     .subtitle {
         margin-top: 10px;
-        font-size: clamp(16px, 4.2vw, 19px);
+        font-size: clamp(15px, 4.2vw, 19px);
         letter-spacing: .02em;
     }
 
@@ -371,43 +370,7 @@ body {
     }
 }
 
-@media (max-height: 650px) and (min-width: 601px) {
-    .greeting {
-        top: 5%;
-    }
-
-    .moon {
-        top: 35%;
-        width: 100px;
-    }
-
-    .santa-art {
-        top: 32%;
-        max-height: 55vh;
-    }
-
-    .tree {
-        height: 35vh;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-@media screen and (orientation: landscape) and (max-height: 600px) {
-    .scene {
-        min-height: 0;
-        height: 100vh;
-        height: 100svh;
-    }
-
+@media (max-width: 900px) and (orientation: landscape) {
     .greeting {
         top: 3%;
         width: 90%;
@@ -415,17 +378,18 @@ body {
 
     .eyebrow {
         margin-bottom: 5px;
-        font-size: clamp(14px, 2.5vh, 19px);
+        font-size: clamp(13px, 2.5vh, 19px);
+        letter-spacing: .22em;
     }
 
     .greeting h1 {
-        font-size: clamp(24px, 5vh, 34px);
+        font-size: clamp(23px, 5vh, 34px);
         line-height: 1.3;
     }
 
     .subtitle {
         margin-top: 5px;
-        font-size: clamp(14px, 2.8vh, 18px);
+        font-size: clamp(13px, 2.8vh, 18px);
         line-height: 1.5;
     }
 
@@ -436,11 +400,11 @@ body {
 
     .moon {
         top: 43%;
-        width: clamp(75px, 16vh, 115px);
+        width: clamp(70px, 16vh, 115px);
     }
 
     .santa-art {
-        top: 30%;
+        top: 31%;
         width: min(55vw, 480px);
         max-height: 55vh;
     }
@@ -456,5 +420,74 @@ body {
 
     .aurora {
         filter: blur(50px);
+    }
+}
+
+@media (min-width: 601px) and (orientation: portrait) {
+    .greeting {
+        top: 6%;
+    }
+
+    .moon {
+        top: 39%;
+    }
+
+    .santa-art {
+        top: 36%;
+        width: min(78vw, 590px);
+    }
+}
+
+@media (max-height: 450px) and (orientation: landscape) {
+    .greeting {
+        top: 2%;
+    }
+
+    .eyebrow {
+        margin-bottom: 2px;
+        font-size: 12px;
+    }
+
+    .greeting h1 {
+        font-size: clamp(20px, 4.5vh, 27px);
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        margin-top: 3px;
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .greeting-sparkle {
+        display: none;
+    }
+
+    .moon {
+        top: 45%;
+        width: 65px;
+    }
+
+    .santa-art {
+        top: 29%;
+        max-height: 53vh;
+    }
+
+    .tree {
+        height: 37vh;
+    }
+
+    .foreground-snow {
+        height: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
     }
 }
