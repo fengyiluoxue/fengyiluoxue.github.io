@@ -1,228 +1,390 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="zh-CN">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>登录</title>
-	<style>
-		* {
-			margin: 0;
-			padding: 0;
-			box-sizing: border-box;
-		}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172b50">
+  <title>登录 - 枫忆落雪</title>
 
-		input,
-		button {
-			all: unset;
-		}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-		body {
-			height: 100vh;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			background-image: linear-gradient(43deg, rgb(65, 88, 208) 0%, rgb(200, 80, 192), rgb(255, 204, 112));
-		}
+    :root {
+      --cyan: #8af5ff;
+      --blue: #78aaff;
+      --white: rgba(255,255,255,.95);
+    }
 
-		.login {
-			width: 460px;
-			padding: 40px;
-			background-color: rgb(31, 41, 55);
-			box-shadow: 0 15px 25px rgba(0, 0, 0, .6);
-			border-radius: 10px;
-			color: #fff;
-			--c1: #03e9f4;
-		}
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
 
-		.login h2 {
-			font-size: 30px;
-			text-align: center;
-			margin-bottom: 30px;
-		}
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(91,169,255,.5), transparent 40%),
+        radial-gradient(ellipse at 85% 75%, rgba(211,105,220,.4), transparent 42%),
+        linear-gradient(135deg, #101e3e, #263c72 48%, #543c70);
+    }
 
-		.login .inputBox {
-			position: relative;
-			margin-bottom: 50px;
-		}
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: .55;
+      pointer-events: none;
+      animation: float 9s ease-in-out infinite alternate;
+    }
 
-		.login .inputBox input {
-			width: 100%;
-			padding: 10px 0;
-			border-bottom: 1px solid #fff;
-		}
+    body::before {
+      background: #46c9ff;
+      top: -100px;
+      left: -80px;
+    }
 
-		.login .inputBox label {
-			position: absolute;
-			left: 0;
-			top: 0;
-			padding: 10px 0;
-			pointer-events: none;
-			transition: .5s;
-		}
+    body::after {
+      background: #d77bff;
+      bottom: -120px;
+      right: -80px;
+      animation-delay: -4s;
+    }
 
-		.login .inputBox input:focus~label,
-		.login .inputBox input:valid~label {
-			top: -20px;
-			color: var(--c1);
-			font-size: 12px;
-		}
+    @keyframes float {
+      from { transform: translate(0, 0); }
+      to { transform: translate(65px, 45px); }
+    }
 
-		.login button {
-			width: 120px;
-			height: 50px;
-			border-radius: 10px;
-			position: relative;
-			color: var(--c1);
-			padding: 3px;
-			cursor: pointer;
-			transition: .5s;
-			overflow: hidden;
-		}
+    .login {
+      position: relative;
+      width: min(440px, 100%);
+      padding: 48px 42px 42px;
+      color: white;
 
-		.login button::before {
-			content: '';
-			width: 300px;
-			height: 300px;
-			position: absolute;
-			left: 50%;
-			top: 50%;
-			transform: translate(-50%, -50%) rotate(0);
+      background: rgba(255,255,255,.105);
+      backdrop-filter: blur(25px) saturate(150%);
+      -webkit-backdrop-filter: blur(25px) saturate(150%);
 
-			background-image: conic-gradient(var(--c1) 0deg, transparent 250deg);
-			animation: btn-anim 2s infinite linear;
-		}
+      border: 1px solid rgba(255,255,255,.27);
+      border-radius: 24px;
 
-		@keyframes btn-anim {
-			0% {
-				transform: translate(-50%, -50%) rotate(0);
-			}
+      box-shadow:
+        0 25px 70px rgba(0,0,0,.3),
+        inset 0 1px 1px rgba(255,255,255,.25);
 
-			100% {
-				transform: translate(-50%, -50%) rotate(-360deg);
-			}
-		}
+      --accent: #8af5ff;
 
-		.login button span {
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			width: 100%;
-			height: 100%;
-			background: #111;
-			border-radius: 10px;
-			position: relative;
-		}
+      animation: appear .8s ease both;
+    }
 
-		.login button:hover {
-			box-shadow: 0 0 5px var(--c1), 0 0 25px var(--c1), 0 0 50px var(--c1), 0 0 100px var(--c1);
-		}
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
 
-		.login button:hover::before,
-		.login button:hover span {
-			color: #fff;
-			background: var(--c1);
-		}
-	</style>
+    .login::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.8),
+        transparent
+      );
+    }
+
+    .login h2 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      margin-bottom: 12px;
+      text-shadow: 0 0 25px rgba(138,245,255,.4);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+      letter-spacing: 4px;
+      margin-bottom: 48px;
+    }
+
+    .inputBox {
+      position: relative;
+      margin-bottom: 42px;
+    }
+
+    .inputBox input {
+      width: 100%;
+      padding: 12px 2px;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,.45);
+      outline: none;
+      background: transparent;
+      color: white;
+      font-size: 16px;
+      font-family: inherit;
+      transition: .3s;
+    }
+
+    .inputBox input:focus {
+      border-bottom-color: var(--accent);
+      box-shadow: 0 5px 12px -10px var(--accent);
+    }
+
+    .inputBox label {
+      position: absolute;
+      top: 12px;
+      left: 2px;
+      color: rgba(255,255,255,.72);
+      pointer-events: none;
+      transition: .3s ease;
+      font-size: 15px;
+    }
+
+    .inputBox input:focus ~ label,
+    .inputBox input:not(:placeholder-shown) ~ label {
+      top: -17px;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .submit {
+      position: relative;
+      display: block;
+      width: 150px;
+      height: 52px;
+      margin: 10px auto 0;
+      padding: 2px;
+      overflow: hidden;
+      border: none;
+      border-radius: 13px;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      isolation: isolate;
+      font-size: 16px;
+      font-family: inherit;
+      letter-spacing: 3px;
+      transition: .35s;
+    }
+
+    .submit::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 300%;
+      aspect-ratio: 1;
+      left: 50%;
+      top: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        #8af5ff 70deg,
+        #8b9cff 130deg,
+        #e4a4ff 180deg,
+        transparent 240deg
+      );
+      transform: translate(-50%, -50%);
+      animation: btn-anim 3s linear infinite;
+    }
+
+    @keyframes btn-anim {
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .submit span {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      background: rgba(21,37,73,.92);
+      backdrop-filter: blur(10px);
+      transition: .35s;
+    }
+
+    .submit:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 0 15px rgba(138,245,255,.4),
+        0 0 35px rgba(138,245,255,.2);
+    }
+
+    .submit:hover span {
+      color: #142b4a;
+      background: rgba(138,245,255,.95);
+    }
+
+    .submit:active {
+      transform: scale(.97);
+    }
+
+    .submit:focus-visible,
+    .inputBox input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,.45);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 20px;
+      }
+
+      .login {
+        padding: 42px 28px 34px;
+        border-radius: 21px;
+      }
+
+      .login h2 {
+        font-size: 27px;
+      }
+
+      .subtitle {
+        margin-bottom: 42px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-	<div class="login">
-		<h2>登入</h2>
-		<form action="" onsubmit="login(event)">
-			<div class="inputBox">
-				<input type="text" required="" onfocus="showLabel(this)" onblur="hideLabel(this)">
-				<label for="">用户名</label>
-			</div>
-			<div class="inputBox">
-				<input type="password" required="" onfocus="showLabel(this)" onblur="hideLabel(this)">
-				<label for="">密码</label>
-			</div>
-			<button type="submit">
-				<span>登入</span>
-			</button>
-		</form>
-	</div>
 
-	<script>
-		function showLabel(input) {
-			input.nextElementSibling.style.bottom = "30px";
-			input.nextElementSibling.style.fontSize = "12px";
-			input.nextElementSibling.style.color = "#03e9f4";
-		}
+  <main class="login">
+    <h2>枫忆落雪</h2>
 
-		function hideLabel(input) {
-			if (input.value === "") {
-				input.nextElementSibling.style.bottom = "10px";
-				input.nextElementSibling.style.fontSize = "inherit";
-				input.nextElementSibling.style.color = "#fff";
-			}
-		}
+    <form id="loginForm">
 
-		function login(event) {
-			event.preventDefault();
+      <div class="inputBox">
+        <input
+          id="username"
+          type="text"
+          placeholder=" "
+          autocomplete="username"
+          required
+        >
+        <label for="username">用户名</label>
+      </div>
 
-			var username = document.querySelector("input[type='text']").value;
-			var password = document.querySelector("input[type='password']").value;
+      <div class="inputBox">
+        <input
+          id="password"
+          type="password"
+          placeholder=" "
+          autocomplete="current-password"
+          required
+        >
+        <label for="password">密码</label>
+      </div>
 
-			if (username === "小易" && password === "xiaoyi") {
-			 	localStorage.setItem('isLoggedIn', 'true');
-			 	window.location.replace("christmas/xy.html");
-			}
-			else if (username === "小易" && password === "xiaoyilove") {
-			 	localStorage.setItem('isLoggedIn', 'true');
-			 	window.location.replace("with_xy/xy.html");
-			}
-			//else if (username === "熊轩宇" && password === "xiongxuanyu") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/xxy.html");
-			// }
-			// else if (username === "捏捏" && password === "nienie") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/nn.html");
-			// }
-			// else if (username === "熊佳丽" && password === "xiongjiali") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/xjl.html");
-			// }
-			// else if (username === "齐雯婷" && password === "qiwenting") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/qwt.html");
-			// }
-			// else if (username === "陈堂福" && password === "chentangfu") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/ctf.html");
-			// }
-			// else if (username === "文庆峰" && password === "wenqingfeng") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/wqf.html");
-			// }
-			// else if (username === "冰淇淋" && password === "bingqilin") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/bql.html");
-			// }
-			// else if (username === "水泥" && password === "shuini") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/sn.html");
-			// }
-			// else if (username === "谢衍玉" && password === "xieyanyu") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/xyy.html");
-			// }
-			// else if (username === "纯" && password === "chun") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/c.html");
-			// }
-			// else if (username === "子期" && password === "ziqi") {
-			// 	localStorage.setItem('isLoggedIn', 'true');
-			// 	window.location.replace("christmas/zq.html");
-			// }
-			else {
-				alert("用户名或密码错误");
-			}
-		}
-	</script>
+      <button class="submit" type="submit">
+        <span>登 入</span>
+      </button>
+
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const username =
+        document.getElementById("username").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      if (username === "小易" && password === "xiaoyi") {
+
+        try {
+          sessionStorage.setItem("hasEntered", "true");
+
+          window.location.replace("./christmas/xy.html");
+
+        } catch (error) {
+          alert("浏览器存储不可用，请检查浏览器设置。");
+        }
+
+      } 
+      else if (username === "Chris" && password === "chris") {
+
+        try {
+          sessionStorage.setItem("hasEntered", "true");
+
+          window.location.replace("./christmas/chris.html");
+
+        } catch (error) {
+          alert("浏览器存储不可用，请检查浏览器设置。");
+        }
+
+      } 
+      else if (username === "夏蝉语" && password === "xiachanyu") {
+
+        try {
+          sessionStorage.setItem("hasEntered", "true");
+
+          window.location.replace("./christmas/xcy.html");
+
+        } catch (error) {
+          alert("浏览器存储不可用，请检查浏览器设置。");
+        }
+
+      } 
+
+      else {
+
+        alert("用户名或密码错误");
+
+        document.getElementById("password").value = "";
+        document.getElementById("password").focus();
+
+      }
+    });
+  </script>
 
 </body>
-
 </html>
