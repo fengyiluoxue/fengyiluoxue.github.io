@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160d27">
+  <title>圣诞快乐！</title>
+  <link rel="preload" as="image" href="tree.png">
+  <link rel="preload" as="image" href="santa.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      const hasEntered = sessionStorage.getItem("hasEntered");
+
+      if (hasEntered !== "true") {
+        window.location.replace("../index.html");
+        return;
+      }
+
+      sessionStorage.removeItem("hasEntered");
+    })();
+  </script>
+</head>
+<body>
+  <main class="scene" aria-label="圣诞祝福页面">
+    <div class="aurora aurora-one" aria-hidden="true"></div>
+    <div class="aurora aurora-two" aria-hidden="true"></div>
+
+    <header class="greeting">
+      <p class="eyebrow">MERRY CHRISTMAS</p>
+      <h1>Chris，圣诞节快乐</h1>
+      <p class="subtitle" id="christmas-wish"></p>
+      <span class="greeting-sparkle" aria-hidden="true">✦</span>
+    </header>
+
+    <div class="moon" aria-hidden="true"><span></span></div>
+    <img class="santa-art" src="santa.png" alt="" fetchpriority="high">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="ground-glow" aria-hidden="true"></div>
+    <div class="tree" aria-hidden="true"></div>
+    <div class="foreground-snow" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    (() => {
+      const wishes = [
+        "愿这个冬天，温暖与好运都如期而至",
+        "愿你所期待的美好，都在这个冬天悄悄发生",
+        "愿每一片雪花，都带来一份小小的惊喜",
+        "愿新的一年，平安喜乐，万事胜意",
+        "愿你的每一天都有阳光，每一个愿望都有回响"
+      ];
+
+      const wish = wishes[Math.floor(Math.random() * wishes.length)];
+      document.getElementById("christmas-wish").textContent = wish;
+    })();
+
+    (() => {
+      const layer = document.querySelector(".snow");
+      const count = window.matchMedia("(max-width: 600px)").matches ? 42 : 68;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("i");
+        flake.className = "flake";
+        flake.style.setProperty("--x", `${Math.random() * 100}%`);
+        flake.style.setProperty("--size", `${2 + Math.random() * 4.5}px`);
+        flake.style.setProperty("--duration", `${9 + Math.random() * 15}s`);
+        flake.style.setProperty("--delay", `${-Math.random() * 24}s`);
+        flake.style.setProperty("--drift", `${-35 + Math.random() * 70}px`);
+        flake.style.setProperty("--opacity", `${.35 + Math.random() * .6}`);
+        fragment.appendChild(flake);
+      }
+
+      layer.appendChild(fragment);
+    })();
+  </script>
+</body>
+</html>

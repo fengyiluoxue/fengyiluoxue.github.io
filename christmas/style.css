@@ -1,0 +1,402 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+:root {
+    color-scheme: dark;
+    --night: #160d27;
+    --snow: #ffffff;
+    --gold: #ffe6a6;
+    --blue: #b9dfff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(75, 49, 105, .5), transparent 55%),
+        linear-gradient(180deg, #10091e 0%, #1b1230 48%, #10152c 100%);
+    color: var(--snow);
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(117, 151, 194, .16), transparent 48%),
+        linear-gradient(180deg, rgba(18, 10, 35, .1), rgba(12, 17, 39, .25));
+}
+
+.aurora {
+    position: absolute;
+    z-index: -1;
+    width: 65vw;
+    height: 38vw;
+    min-width: 420px;
+    min-height: 260px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: .22;
+    pointer-events: none;
+}
+
+.aurora-one {
+    top: 5%;
+    left: -15%;
+    background: #4e80c5;
+    transform: rotate(-25deg);
+    animation: auroraMoveOne 16s ease-in-out infinite alternate;
+}
+
+.aurora-two {
+    top: 18%;
+    right: -20%;
+    background: #9161b8;
+    transform: rotate(25deg);
+    animation: auroraMoveTwo 19s ease-in-out infinite alternate;
+}
+
+.greeting {
+    position: absolute;
+    z-index: 5;
+    top: clamp(35px, 7vh, 75px);
+    left: 50%;
+    width: min(90%, 760px);
+    transform: translateX(-50%);
+    text-align: center;
+    animation: greetingAppear 1.4s ease both;
+}
+
+.eyebrow {
+    margin-bottom: 15px;
+    color: var(--gold);
+    font-family: 'Dosis', sans-serif;
+    font-size: clamp(18px, 2.4vw, 23px);
+    font-weight: 700;
+    letter-spacing: .28em;
+    text-shadow: 0 0 18px rgba(255, 218, 147, .45);
+}
+
+.greeting h1 {
+    color: #fff8e9;
+    font-size: clamp(30px, 5.2vw, 48px);
+    font-weight: 700;
+    letter-spacing: .08em;
+    line-height: 1.5;
+    text-shadow:
+        0 2px 10px rgba(255, 255, 255, .2),
+        0 0 30px rgba(210, 225, 255, .25);
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: rgba(255, 255, 255, .95);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: clamp(18px, 2.3vw, 22px);
+    font-weight: 500;
+    line-height: 1.8;
+    letter-spacing: .06em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+    animation: wishAppear 1s ease both;
+}
+
+.greeting-sparkle {
+    display: inline-block;
+    margin-top: 13px;
+    color: var(--gold);
+    font-size: 18px;
+    animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.moon {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: clamp(100px, 15vw, 170px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffef0, #f6e8c6 58%, #d9d5ed);
+    box-shadow:
+        0 0 35px rgba(255, 245, 215, .35),
+        0 0 90px rgba(207, 216, 255, .18),
+        0 0 160px rgba(190, 200, 255, .12);
+    animation: moonGlow 5s ease-in-out infinite alternate;
+}
+
+.moon span {
+    position: absolute;
+    top: 20%;
+    left: 18%;
+    width: 22%;
+    height: 15%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .5);
+    filter: blur(7px);
+}
+
+.santa-art {
+    position: absolute;
+    z-index: 3;
+    top: 35%;
+    left: 50%;
+    width: min(78vw, 590px);
+    max-height: 58vh;
+    object-fit: contain;
+    object-position: center;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 15px 28px rgba(0, 0, 0, .25));
+    animation: santaFloat 5s ease-in-out infinite;
+}
+
+.snow {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.flake {
+    position: absolute;
+    top: -12px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: #fff;
+    opacity: var(--opacity);
+    box-shadow: 0 0 7px rgba(255, 255, 255, .65);
+    animation: snowfall var(--duration) var(--delay) linear infinite;
+    will-change: transform;
+}
+
+.ground-glow {
+    position: absolute;
+    z-index: 1;
+    right: -15%;
+    bottom: -22%;
+    left: -15%;
+    height: 42%;
+    border-radius: 50% 50% 0 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(218, 233, 255, .32), transparent 65%),
+        linear-gradient(180deg, rgba(218, 230, 255, .14), rgba(255, 255, 255, .03));
+    filter: blur(25px);
+}
+
+.tree {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    bottom: -2%;
+    left: 0;
+    height: min(45vh, 390px);
+    background-image: url("tree.png");
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: contain;
+    filter: drop-shadow(0 -5px 25px rgba(153, 207, 178, .12));
+    pointer-events: none;
+}
+
+.foreground-snow {
+    position: absolute;
+    z-index: 6;
+    right: -5%;
+    bottom: -35px;
+    left: -5%;
+    height: 85px;
+    border-radius: 50% 50% 0 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .95), rgba(221, 235, 255, .8) 48%, rgba(174, 196, 230, .18) 100%);
+    box-shadow: 0 -10px 35px rgba(218, 231, 255, .15);
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -5vh, 0);
+    }
+
+    100% {
+        transform: translate3d(var(--drift), 110vh, 0);
+    }
+}
+
+@keyframes santaFloat {
+    0%,
+    100% {
+        margin-top: -12px;
+    }
+
+    50% {
+        margin-top: 12px;
+    }
+}
+
+@keyframes moonGlow {
+    from {
+        box-shadow:
+            0 0 35px rgba(255, 245, 215, .3),
+            0 0 90px rgba(207, 216, 255, .15);
+    }
+
+    to {
+        box-shadow:
+            0 0 50px rgba(255, 245, 215, .48),
+            0 0 120px rgba(207, 216, 255, .25);
+    }
+}
+
+@keyframes sparkle {
+    0%,
+    100% {
+        opacity: .55;
+        transform: scale(.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes greetingAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes wishAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes auroraMoveOne {
+    from {
+        transform: translate(-5%, -5%) rotate(-25deg);
+    }
+
+    to {
+        transform: translate(15%, 12%) rotate(-10deg);
+    }
+}
+
+@keyframes auroraMoveTwo {
+    from {
+        transform: translate(5%, 0) rotate(25deg);
+    }
+
+    to {
+        transform: translate(-12%, 12%) rotate(10deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .scene {
+        min-height: 520px;
+    }
+
+    .greeting {
+        top: 6%;
+        width: 92%;
+    }
+
+    .eyebrow {
+        margin-bottom: 10px;
+        letter-spacing: .2em;
+    }
+
+    .greeting h1 {
+        font-size: clamp(25px, 7vw, 34px);
+    }
+
+    .subtitle {
+        margin-top: 10px;
+        font-size: clamp(16px, 4.2vw, 19px);
+        letter-spacing: .02em;
+    }
+
+    .moon {
+        top: 43%;
+        width: 110px;
+    }
+
+    .santa-art {
+        top: 39%;
+        width: 94vw;
+        max-height: 48vh;
+    }
+
+    .tree {
+        height: min(38vh, 280px);
+        background-size: auto 100%;
+    }
+
+    .foreground-snow {
+        height: 65px;
+    }
+
+    .aurora {
+        filter: blur(55px);
+    }
+}
+
+@media (max-height: 650px) and (min-width: 601px) {
+    .greeting {
+        top: 5%;
+    }
+
+    .moon {
+        top: 35%;
+        width: 100px;
+    }
+
+    .santa-art {
+        top: 32%;
+        max-height: 55vh;
+    }
+
+    .tree {
+        height: 35vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
