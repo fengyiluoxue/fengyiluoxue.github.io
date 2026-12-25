@@ -326,65 +326,54 @@
     </form>
   </main>
 
-  <script>
-    const form = document.getElementById("loginForm");
+<script>
+  const form = document.getElementById("loginForm");
 
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-      const username =
-        document.getElementById("username").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
 
-      const password =
-        document.getElementById("password").value;
+    let target = "";
 
-      if (username === "小易" && password === "xiaoyi") {
+    if (username === "小易" && password === "xiaoyi") {
+      target = "./christmas/xy.html";
+    } else if (username === "Chris" && password === "chris") {
+      target = "./christmas/chris.html";
+    } else if (username === "夏蝉语" && password === "xiachanyu") {
+      target = "./christmas/xcy.html";
+    }
 
+    if (!target) {
+      alert("用户名或密码错误");
+      document.getElementById("password").value = "";
+      document.getElementById("password").focus();
+      return;
+    }
+
+    try {
+      sessionStorage.setItem("hasEntered", "true");
+
+      if (
+        window.matchMedia("(max-width: 900px)").matches &&
+        screen.orientation &&
+        typeof screen.orientation.lock === "function" &&
+        document.documentElement.requestFullscreen
+      ) {
         try {
-          sessionStorage.setItem("hasEntered", "true");
-
-          window.location.replace("./christmas/xy.html");
-
+          await document.documentElement.requestFullscreen();
+          await screen.orientation.lock("landscape");
         } catch (error) {
-          alert("浏览器存储不可用，请检查浏览器设置。");
         }
-
-      } 
-      else if (username === "Chris" && password === "chris") {
-
-        try {
-          sessionStorage.setItem("hasEntered", "true");
-
-          window.location.replace("./christmas/chris.html");
-
-        } catch (error) {
-          alert("浏览器存储不可用，请检查浏览器设置。");
-        }
-
-      } 
-      else if (username === "夏婵语" && password === "xiachanyu") {
-
-        try {
-          sessionStorage.setItem("hasEntered", "true");
-
-          window.location.replace("./christmas/xcy.html");
-
-        } catch (error) {
-          alert("浏览器存储不可用，请检查浏览器设置。");
-        }
-
-      } 
-
-      else {
-
-        alert("用户名或密码错误");
-
-        document.getElementById("password").value = "";
-        document.getElementById("password").focus();
-
       }
-    });
-  </script>
+
+      window.location.replace(target);
+    } catch (error) {
+      alert("浏览器存储不可用，请检查浏览器设置。");
+    }
+  });
+</script>
 
 </body>
 </html>
