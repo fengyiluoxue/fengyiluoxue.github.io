@@ -400,3 +400,28 @@ body {
         scroll-behavior: auto !important;
     }
 }
+
+@media screen and (orientation: portrait) and (max-width: 900px) {
+    body::after {
+        content: "请将手机横过来观看\A\A ROTATE YOUR PHONE TO LANDSCAPE";
+        white-space: pre-wrap;
+        position: fixed;
+        z-index: 99999;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        background:
+            radial-gradient(ellipse at 50% 40%, rgba(94, 119, 177, .3), transparent 60%),
+            linear-gradient(145deg, #10091e, #1b2345 55%, #10152c);
+        color: #f5e8c9;
+        text-align: center;
+        font-family: "Noto Sans SC", sans-serif;
+        font-size: 23px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        line-height: 2;
+        text-shadow: 0 0 20px rgba(255, 230, 166, .35);
+    }
+}
